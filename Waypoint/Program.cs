@@ -59,7 +59,7 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
 });
 
 // Per-IP limit on database-backed pages so one client cannot drain the free database allowance.
-// Static pages are exempt; see docs/adr/0001-rate-limiting.md.
+// Static pages are exempt: they never touch the database.
 var permitPerMinute = builder.Configuration.GetValue("RateLimiting:PermitPerMinute", 60);
 builder.Services.AddRateLimiter(options =>
 {
